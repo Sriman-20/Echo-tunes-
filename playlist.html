@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill Vibes Playlist — EchoTune</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/playlist.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+<div class="playlist-page">
+  <nav class="playlist-nav" id="playlistNav">
+    <a href="dashboard.html" class="playlist-nav-back">← Back</a>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:.9rem">↗️</button>
+      <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:.9rem">⋯</button>
+    </div>
+  </nav>
+
+  <div class="playlist-hero">
+    <div class="playlist-cover">
+      <img src="assets/images/album-2.png" alt="Chill Vibes Playlist">
+    </div>
+    <div class="playlist-hero-info">
+      <div class="playlist-type">Public Playlist</div>
+      <h1 class="playlist-hero-title">Chill Vibes</h1>
+      <p class="playlist-desc">The perfect soundtrack for relaxation. Lo-fi beats, ambient textures, and dreamy melodies curated by our AI.</p>
+      <div class="playlist-meta">
+        <span>Created by <strong style="color:var(--text-primary)">EchoTune</strong></span>
+        <span class="dot"></span>
+        <span>2.4M likes</span>
+        <span class="dot"></span>
+        <span>10 songs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="playlist-actions">
+    <button class="play-all-btn" id="playAllBtn" onclick="playAll()">▶</button>
+    <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:1.1rem;color:var(--primary-light)" title="Like">❤️</button>
+    <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:1.1rem" title="Download">⬇️</button>
+    <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:1rem" title="More">⋯</button>
+  </div>
+
+  <div class="playlist-content">
+    <div class="song-list-header">
+      <span>#</span>
+      <span>Title</span>
+      <span>Album</span>
+      <span>⏱</span>
+      <span></span>
+    </div>
+    <div class="song-list" id="playlistSongs"></div>
+
+    <!-- Collaborative -->
+    <div class="collab-section">
+      <h3>👥 Collaborative Playlist</h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:1rem">Invite friends to add their favorite tracks to this playlist</p>
+      <div class="collab-users">
+        <div class="collab-user"><div class="collab-avatar album-gradient-1">S</div>Srima</div>
+        <div class="collab-user"><div class="collab-avatar album-gradient-3">AK</div>Alex K.</div>
+        <div class="collab-user"><div class="collab-avatar album-gradient-5">JT</div>Jordan T.</div>
+      </div>
+      <button class="btn btn-secondary btn-sm">+ Invite Friends</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio-engine.js"></script>
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('playlistNav').classList.toggle('scrolled', window.scrollY > 300);
+  });
+
+  function getArt(track, size) {
+    if (track.img) return `<img src="${track.img}" style="width:${size}px;height:${size}px;border-radius:6px;object-fit:cover">`;
+    return `<div style="width:${size}px;height:${size}px;border-radius:6px;background:${track.gradient};display:flex;align-items:center;justify-content:center;font-size:${size/3}px;flex-shrink:0">🎵</div>`;
+  }
+
+  function playAll() {
+    AudioEngine.play(0);
+    document.getElementById('playAllBtn').textContent = '⏸';
+  }
+
+  // Render song list from AudioEngine tracks
+  const playlistSongs = document.getElementById('playlistSongs');
+  playlistSongs.innerHTML = AudioEngine.tracks.map((t, i) => `
+    <div class="song-row" onclick="AudioEngine.play(${i})" style="cursor:pointer">
+      <span class="song-num">${i + 1}</span>
+      <span class="song-play-icon">▶</span>
+      <div class="song-info">
+        ${getArt(t, 44)}
+        <div class="song-info-text">
+          <h4>${t.title}</h4>
+          <p>${t.artist}</p>
+        </div>
+      </div>
+      <span class="song-album">${t.album}</span>
+      <span class="song-duration">${t.duration}</span>
+      <span class="song-actions">⋯</span>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — EchoTune</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <img src="assets/images/logo.png" alt="EchoTune">
+      <span>EchoTune</span>
+    </a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Menu</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active"><span class="icon">🏠</span><span>Home</span></a>
+        <a class="sidebar-link" href="#"><span class="icon">🔍</span><span>Search</span></a>
+        <a class="sidebar-link" href="#"><span class="icon">📚</span><span>Library</span></a>
+        <a class="sidebar-link" href="#"><span class="icon">📡</span><span>Live Rooms</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Your Music</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="playlist.html"><span class="icon">❤️</span><span>Liked Songs</span></a>
+        <a class="sidebar-link" href="playlist.html"><span class="icon">📁</span><span>My Playlists</span></a>
+        <a class="sidebar-link" href="artist.html"><span class="icon">🎤</span><span>Artists</span></a>
+        <a class="sidebar-link" href="#"><span class="icon">💿</span><span>Albums</span></a>
+        <a class="sidebar-link" href="#"><span class="icon">🎙️</span><span>Podcasts</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Playlists</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="playlist.html"><span class="icon">🎵</span><span>Chill Vibes</span></a>
+        <a class="sidebar-link" href="playlist.html"><span class="icon">🔥</span><span>Workout Mix</span></a>
+        <a class="sidebar-link" href="playlist.html"><span class="icon">🌙</span><span>Late Night</span></a>
+        <a class="sidebar-link" href="playlist.html"><span class="icon">☕</span><span>Morning Jazz</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">S</div>
+      <div class="sidebar-user-info">
+        <h4>Srima</h4>
+        <p>Premium Member</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="dash-header">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search songs, artists, podcasts..." id="searchInput">
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" title="Notifications">🔔</button>
+        <button class="btn-icon" title="Settings">⚙️</button>
+        <a href="premium.html" class="btn btn-primary btn-sm hide-mobile">✦ Premium</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+      <!-- Quick Picks -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2 id="greetingText">Good Evening, Srima</h2>
+        </div>
+        <div class="quick-picks" id="quickPicks"></div>
+      </div>
+
+      <!-- Recently Played -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2>Recently Played</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="recently-played-grid" id="recentlyPlayed"></div>
+      </div>
+
+      <!-- Recommended -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2>Made For You</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="recently-played-grid" id="recommended"></div>
+      </div>
+
+      <!-- Trending -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2>Trending Songs</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="song-list" id="trendingSongs"></div>
+      </div>
+
+      <!-- Genres -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2>Browse Genres</h2>
+        </div>
+        <div class="genre-grid">
+          <span class="genre-chip g1">Pop</span>
+          <span class="genre-chip g2">Hip-Hop</span>
+          <span class="genre-chip g3">Electronic</span>
+          <span class="genre-chip g4">R&B</span>
+          <span class="genre-chip g5">Rock</span>
+          <span class="genre-chip g6">K-Pop</span>
+          <span class="genre-chip g7">Jazz</span>
+          <span class="genre-chip g8">Classical</span>
+          <span class="genre-chip g1">Indie</span>
+          <span class="genre-chip g3">Lo-Fi</span>
+          <span class="genre-chip g5">Latin</span>
+          <span class="genre-chip g2">Podcast</span>
+        </div>
+      </div>
+
+      <!-- New Releases -->
+      <div class="dash-section">
+        <div class="dash-section-header">
+          <h2>New Releases</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="recently-played-grid" id="newReleases"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-player-info">
+      <img src="assets/images/album-1.png" alt="Now Playing" class="mp-art" data-track-art id="mpArt">
+      <div class="mp-text">
+        <h4 data-track-title>Midnight Echoes</h4>
+        <p data-track-artist>Nova Synthia</p>
+      </div>
+      <span class="p-action liked" style="font-size:1rem;cursor:pointer" onclick="this.classList.toggle('liked')">❤️</span>
+    </div>
+    <div class="mini-player-controls">
+      <div class="mp-buttons">
+        <span class="mp-btn" title="Shuffle" onclick="this.style.color=this.style.color==='rgb(155, 95, 255)'?'':'rgb(155, 95, 255)'">🔀</span>
+        <span class="mp-btn" title="Previous" onclick="AudioEngine.prev()">⏮</span>
+        <span class="mp-btn play-btn" data-play-btn title="Play/Pause" onclick="AudioEngine.toggle()">▶</span>
+        <span class="mp-btn" title="Next" onclick="AudioEngine.next()">⏭</span>
+        <span class="mp-btn" title="Repeat" onclick="this.style.color=this.style.color==='rgb(155, 95, 255)'?'':'rgb(155, 95, 255)'">🔁</span>
+      </div>
+      <div class="mp-progress">
+        <span data-current-time>0:00</span>
+        <div class="progress-bar" id="mpProgressBar">
+          <div class="progress-fill" data-progress-fill style="width:0%"></div>
+        </div>
+        <span data-total-time>0:00</span>
+      </div>
+    </div>
+    <div class="mini-player-extra">
+      <span class="mp-btn" title="Lyrics" style="font-size:1rem" onclick="window.location.href='player.html'">📝</span>
+      <span class="mp-btn" title="Queue" style="font-size:1rem" onclick="window.location.href='player.html'">☰</span>
+      <div class="volume-control">
+        <span style="font-size:.9rem;cursor:pointer" id="mpVolIcon" onclick="AudioEngine.setVolume(AudioEngine.volume>0?0:0.7);this.textContent=AudioEngine.volume===0?'🔇':'🔊'">🔊</span>
+        <div class="volume-bar" id="mpVolumeBar">
+          <div class="volume-fill" data-volume-fill style="width:70%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio-engine.js"></script>
+<script>
+// --- Song data (mapped to AudioEngine tracks) ---
+const gradients = [
+  'linear-gradient(135deg, #667eea, #764ba2)',
+  'linear-gradient(135deg, #f093fb, #f5576c)',
+  'linear-gradient(135deg, #4facfe, #00f2fe)',
+  'linear-gradient(135deg, #43e97b, #38f9d7)',
+  'linear-gradient(135deg, #fa709a, #fee140)',
+  'linear-gradient(135deg, #a18cd1, #fbc2eb)',
+  'linear-gradient(135deg, #ff9a9e, #fecfef)',
+  'linear-gradient(135deg, #ffecd2, #fcb69f)',
+];
+
+function getArt(track, size) {
+  if (track.img) return `<img src="${track.img}" alt="${track.title}" style="width:${size}px;height:${size}px;border-radius:var(--radius-sm);object-fit:cover">`;
+  return `<div style="width:${size}px;height:${size}px;border-radius:var(--radius-sm);background:${track.gradient};display:flex;align-items:center;justify-content:center;font-size:${size/3}px;flex-shrink:0">🎵</div>`;
+}
+
+// Play a track by index
+function playSong(index) {
+  AudioEngine.play(index);
+}
+
+// Quick Picks
+const quickPicks = document.getElementById('quickPicks');
+if (quickPicks) {
+  quickPicks.innerHTML = AudioEngine.tracks.slice(0, 6).map((t, i) => `
+    <div class="quick-pick" onclick="playSong(${i})" style="cursor:pointer">
+      ${getArt(t, 56)}
+      <h4>${t.title}</h4>
+    </div>
+  `).join('');
+}
+
+// Card grid renderer
+function renderCardGrid(containerId, trackIndices) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = trackIndices.map(i => {
+    const t = AudioEngine.tracks[i];
+    return `
+    <div onclick="playSong(${i})" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .25s;cursor:pointer" class="playlist-card">
+      <div style="aspect-ratio:1;position:relative;overflow:hidden">
+        ${t.img
+          ? `<img src="${t.img}" alt="${t.title}" style="width:100%;height:100%;object-fit:cover;transition:transform .4s">`
+          : `<div style="width:100%;height:100%;background:${t.gradient};display:flex;align-items:center;justify-content:center;font-size:3rem">🎵</div>`
+        }
+      </div>
+      <div style="padding:.75rem">
+        <h3 style="font-size:.875rem;font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title}</h3>
+        <p style="font-size:.75rem;color:var(--text-secondary)">${t.artist}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+renderCardGrid('recentlyPlayed', [0, 1, 2, 3, 4, 5]);
+renderCardGrid('recommended', [9, 8, 7, 6, 5, 4]);
+renderCardGrid('newReleases', [2, 3, 4, 5, 6, 7]);
+
+// Trending Songs List
+const trendingSongs = document.getElementById('trendingSongs');
+if (trendingSongs) {
+  trendingSongs.innerHTML = AudioEngine.tracks.map((t, i) => `
+    <div class="song-row" onclick="playSong(${i})" style="cursor:pointer">
+      <span class="song-num">${i + 1}</span>
+      <span class="song-play-icon">▶</span>
+      <div class="song-info">
+        ${getArt(t, 44)}
+        <div class="song-info-text">
+          <h4>${t.title}</h4>
+          <p>${t.artist}</p>
+        </div>
+      </div>
+      <span class="song-album">${t.album}</span>
+      <span class="song-duration">${t.duration}</span>
+      <span class="song-actions">⋯</span>
+    </div>
+  `).join('');
+}
+
+// Mini player progress bar seek
+document.getElementById('mpProgressBar').addEventListener('click', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = ((e.clientX - rect.left) / rect.width) * 100;
+  AudioEngine.seekTo(pct);
+});
+
+// Mini player volume bar
+document.getElementById('mpVolumeBar').addEventListener('click', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const val = (e.clientX - rect.left) / rect.width;
+  AudioEngine.setVolume(val);
+  document.getElementById('mpVolIcon').textContent = val === 0 ? '🔇' : val < 0.5 ? '🔉' : '🔊';
+});
+
+// Update mini player artwork on track change
+const origUpdate = AudioEngine.updateUI.bind(AudioEngine);
+AudioEngine.updateUI = function() {
+  origUpdate();
+  const track = this.getCurrentTrack();
+  const mpArt = document.getElementById('mpArt');
+  if (track.img) {
+    mpArt.src = track.img;
+  } else {
+    mpArt.src = 'data:image/svg+xml,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:${track.gradient.match(/#[a-fA-F0-9]+/g)[0]}"/><stop offset="100%" style="stop-color:${track.gradient.match(/#[a-fA-F0-9]+/g)[1]}"/></linearGradient></defs><rect width="56" height="56" fill="url(#g)" rx="8"/><text x="28" y="36" text-anchor="middle" font-size="20">🎵</text></svg>`
+    );
+  }
+};
+
+// Time-based greeting
+const h = new Date().getHours();
+const greeting = h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening';
+document.getElementById('greetingText').textContent = `${greeting}, Srima`;
+
+// Init UI state
+AudioEngine.updateUI();
+AudioEngine.updateVolumeUI();
+</script>
+</body>
+</html>

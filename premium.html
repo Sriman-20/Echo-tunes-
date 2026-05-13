@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium — EchoTune</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/premium.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+<div class="premium-page">
+  <nav class="premium-nav">
+    <a href="index.html" class="premium-nav-logo">
+      <img src="assets/images/logo.png" alt="EchoTune">
+      <span>EchoTune</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a href="login.html" class="btn btn-ghost">Log In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <div class="premium-hero">
+    <div class="premium-hero-badge">✦ EchoTune Premium</div>
+    <h1>Music Without <span class="gradient-text">Limits</span></h1>
+    <p>Ad-free music, lossless audio, unlimited downloads, and exclusive features. Experience music the way it was meant to be heard.</p>
+  </div>
+
+  <!-- Pricing Cards -->
+  <section class="pricing-section">
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Free</h3>
+        <p class="plan-desc">Get started with the basics</p>
+        <div class="pricing-price">$0<span>/month</span></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Shuffle play</div>
+          <div class="pricing-feature"><span class="check">✓</span> Ad-supported listening</div>
+          <div class="pricing-feature"><span class="check">✓</span> Basic audio quality</div>
+          <div class="pricing-feature"><span class="cross">✕</span> No offline downloads</div>
+          <div class="pricing-feature"><span class="cross">✕</span> No spatial audio</div>
+          <div class="pricing-feature"><span class="cross">✕</span> No lyrics</div>
+        </div>
+        <button class="pricing-cta secondary">Start Free</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-popular">Most Popular</div>
+        <h3>Premium Individual</h3>
+        <p class="plan-desc">The full EchoTune experience</p>
+        <div class="pricing-price">$9.99<span>/month</span></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Ad-free music</div>
+          <div class="pricing-feature"><span class="check">✓</span> Lossless Hi-Fi audio</div>
+          <div class="pricing-feature"><span class="check">✓</span> Unlimited downloads</div>
+          <div class="pricing-feature"><span class="check">✓</span> Spatial audio / Dolby Atmos</div>
+          <div class="pricing-feature"><span class="check">✓</span> Real-time lyrics</div>
+          <div class="pricing-feature"><span class="check">✓</span> AI DJ & smart mixes</div>
+        </div>
+        <button class="pricing-cta primary" onclick="alert('🎉 Welcome to Premium! Free trial started.')">Start 30-Day Free Trial</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Premium Family</h3>
+        <p class="plan-desc">Up to 6 accounts</p>
+        <div class="pricing-price">$15.99<span>/month</span></div>
+        <div class="pricing-features">
+          <div class="pricing-feature"><span class="check">✓</span> Everything in Individual</div>
+          <div class="pricing-feature"><span class="check">✓</span> 6 premium accounts</div>
+          <div class="pricing-feature"><span class="check">✓</span> Family mix playlist</div>
+          <div class="pricing-feature"><span class="check">✓</span> Parental controls</div>
+          <div class="pricing-feature"><span class="check">✓</span> Block explicit content</div>
+          <div class="pricing-feature"><span class="check">✓</span> Priority support</div>
+        </div>
+        <button class="pricing-cta secondary">Get Family Plan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison -->
+  <section class="comparison-section">
+    <div style="text-align:center;margin-bottom:2rem">
+      <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:700">Compare <span class="gradient-text">Plans</span></h2>
+    </div>
+    <div class="comparison-table">
+      <div class="comp-row header"><span>Feature</span><span class="comp-val">Free</span><span class="comp-val">Premium</span></div>
+      <div class="comp-row"><span class="feature-name">Ad-free listening</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">On-demand playback</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Offline downloads</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Lossless audio (Hi-Fi)</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Spatial audio</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Real-time lyrics</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">AI-powered DJ</span><span class="comp-val comp-cross">✕</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Live listening rooms</span><span class="comp-val comp-check">✓</span><span class="comp-val comp-check">✓</span></div>
+      <div class="comp-row"><span class="feature-name">Podcast access</span><span class="comp-val comp-check">✓</span><span class="comp-val comp-check">✓</span></div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section class="highlights-section">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <h2 style="font-family:var(--font-display);font-size:1.75rem;font-weight:700">Why Go <span class="gradient-text">Premium</span></h2>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">🎧</div>
+        <h3>Lossless Audio</h3>
+        <p>Crystal clear, studio-quality sound with up to 24-bit/192kHz Hi-Res audio.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🌐</div>
+        <h3>Spatial Audio</h3>
+        <p>Immersive 3D sound with Dolby Atmos support on compatible devices.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🤖</div>
+        <h3>AI DJ</h3>
+        <p>Your personal AI DJ that knows your taste and creates perfect mixes.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">⬇️</div>
+        <h3>Offline Mode</h3>
+        <p>Download unlimited songs and listen anywhere without internet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="text-align:center;padding:4rem 1.5rem 5rem">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.5rem);font-weight:700;margin-bottom:1rem">Ready to <span class="gradient-text">Elevate</span> Your Music?</h2>
+    <p style="color:var(--text-secondary);max-width:500px;margin:0 auto 2rem">Start your 30-day free trial today. Cancel anytime, no strings attached.</p>
+    <a href="signup.html" class="btn btn-primary btn-lg" style="animation:glow 2s ease-in-out infinite">Start Free Trial</a>
+  </section>
+</div>
+</body>
+</html>

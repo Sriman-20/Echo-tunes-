@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EchoTune - Feel Every Frequency. The next-gen music streaming platform with AI-powered recommendations, spatial audio, and immersive listening experiences.">
+  <title>EchoTune — Feel Every Frequency</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/logo.png" alt="EchoTune Logo">
+        <span class="nav-logo-text">EchoTune</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#trending">Trending</a>
+        <a href="premium.html">Premium</a>
+        <a href="#testimonials">Reviews</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Log In</a>
+        <a href="signup.html" class="btn btn-primary hide-mobile">Get Started</a>
+        <div class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-menu-close" onclick="toggleMobileMenu()">✕</span>
+    <div class="mobile-menu-links">
+      <a href="#features">Features</a>
+      <a href="#trending">Trending</a>
+      <a href="premium.html">Premium</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="login.html">Log In</a>
+      <a href="signup.html" class="btn btn-primary" style="text-align:center;margin-top:1rem;">Get Started</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="assets/images/hero-bg.png" alt="">
+    </div>
+    <div class="hero-particles">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+    <canvas class="hero-waves" id="heroWaves"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> Now Streaming in Spatial Audio</div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Feel Every</span><br>
+        <span class="highlight">Frequency</span>
+      </h1>
+      <p class="hero-subtitle">
+        Immerse yourself in a world of sound. AI-curated playlists, lossless audio, and a community of millions — all in one stunning platform.
+      </p>
+      <div class="hero-buttons">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">▶ Start Listening</a>
+        <a href="premium.html" class="btn btn-secondary btn-lg">✦ Explore Premium</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value gradient-text">80M+</div>
+          <div class="hero-stat-label">Songs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value gradient-text">50M+</div>
+          <div class="hero-stat-label">Listeners</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value gradient-text">500K+</div>
+          <div class="hero-stat-label">Artists</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Artists -->
+  <section class="section" id="artists">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Featured Artists</span>
+        <h2 class="section-title">Discover <span class="gradient-text">Incredible Talent</span></h2>
+        <p class="section-subtitle">From chart-toppers to emerging voices — find your next obsession</p>
+      </div>
+      <div class="artists-carousel">
+        <div class="artists-track" id="artistsTrack">
+          <!-- Duplicated for infinite scroll -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Playlists -->
+  <section class="section" id="trending">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Trending Now</span>
+        <h2 class="section-title">Playlists That <span class="gradient-text">Move You</span></h2>
+        <p class="section-subtitle">Curated by our AI and music experts for every mood and moment</p>
+      </div>
+      <div class="playlists-grid" id="playlistsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Why EchoTune</span>
+        <h2 class="section-title">Features That <span class="gradient-text">Redefine Music</span></h2>
+        <p class="section-subtitle">Built for audiophiles, designed for everyone</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon purple">🤖</div>
+          <h3>AI-Powered Discovery</h3>
+          <p>Our deep learning engine learns your taste in real-time, serving you tracks you'll love before you even search.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">🎧</div>
+          <h3>Spatial Audio</h3>
+          <p>Experience music in breathtaking 3D with Dolby Atmos and spatial audio support on all your devices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">🎭</div>
+          <h3>Mood Playlists</h3>
+          <p>Tell us how you feel. Our AI crafts the perfect playlist to match your mood, activity, or time of day.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon purple">📡</div>
+          <h3>Live Rooms</h3>
+          <p>Listen together in real-time with friends, host DJ sessions, and discover music as a community.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">🎙️</div>
+          <h3>Podcasts & More</h3>
+          <p>Access millions of podcasts, audiobooks, and exclusive audio content — all in one app.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">⬇️</div>
+          <h3>Offline Mode</h3>
+          <p>Download your favorites and listen anywhere, anytime — even without an internet connection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium -->
+  <section class="section premium-section" id="premium">
+    <div class="container">
+      <div class="premium-card">
+        <div class="premium-icon">👑</div>
+        <h2>Upgrade to <span class="gradient-text">Premium</span></h2>
+        <p>Unlock the full power of EchoTune with ad-free listening, lossless audio, unlimited downloads, and exclusive features.</p>
+        <div class="premium-features">
+          <div class="premium-feature"><span class="check">✓</span> Ad-free music</div>
+          <div class="premium-feature"><span class="check">✓</span> Lossless Hi-Fi audio</div>
+          <div class="premium-feature"><span class="check">✓</span> Unlimited downloads</div>
+          <div class="premium-feature"><span class="check">✓</span> Spatial audio</div>
+          <div class="premium-feature"><span class="check">✓</span> Exclusive content</div>
+          <div class="premium-feature"><span class="check">✓</span> Priority support</div>
+        </div>
+        <div class="premium-price">$9.99<span>/month</span></div>
+        <a href="premium.html" class="btn btn-primary btn-lg">Start Free Trial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">What People Say</span>
+        <h2 class="section-title">Loved by <span class="gradient-text">Millions</span></h2>
+        <p class="section-subtitle">Join the community of passionate music lovers</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"EchoTune's AI recommendations are insane. It knows my taste better than I do. I've discovered more new artists in a month than I did in years on other platforms."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar album-gradient-1">AK</div>
+            <div class="testimonial-author-info">
+              <h4>Alex Kim</h4>
+              <p>Music Producer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The spatial audio on EchoTune is a game-changer. Listening to my favorite albums feels like being in the studio. Premium is absolutely worth it."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar album-gradient-3">SR</div>
+            <div class="testimonial-author-info">
+              <h4>Sarah Rodriguez</h4>
+              <p>Audiophile & Blogger</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Live Rooms feature is incredible. I hosted a listening party with fans and it felt like a real concert. EchoTune is the future of music streaming."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar album-gradient-5">JT</div>
+            <div class="testimonial-author-info">
+              <h4>Jordan Taylor</h4>
+              <p>Independent Artist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="assets/images/logo.png" alt="EchoTune" style="height:32px">
+            <span class="nav-logo-text">EchoTune</span>
+          </a>
+          <p>Music, Reimagined. The next-gen streaming platform designed for those who truly feel the music.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social">𝕏</a>
+            <a href="#" class="footer-social">in</a>
+            <a href="#" class="footer-social">IG</a>
+            <a href="#" class="footer-social">YT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="dashboard.html">Web Player</a>
+          <a href="premium.html">Premium</a>
+          <a href="#">Mobile App</a>
+          <a href="#">Desktop App</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Community</a>
+          <a href="#">Status</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EchoTune. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

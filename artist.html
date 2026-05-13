@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Synthia — EchoTune</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/artist.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+<div class="artist-page">
+  <nav class="artist-nav" id="artistNav">
+    <a href="dashboard.html" class="artist-nav-back">← Back</a>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:.9rem">↗️</button>
+      <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:.9rem">⋯</button>
+    </div>
+  </nav>
+
+  <div class="artist-banner">
+    <img src="assets/images/artist-banner.png" alt="Nova Synthia">
+    <div class="artist-banner-overlay"></div>
+    <div class="artist-banner-content">
+      <div class="artist-verified">✓ Verified Artist</div>
+      <h1 class="artist-name-large">Nova Synthia</h1>
+      <div class="artist-meta">
+        <span>24.8M monthly listeners</span>
+        <span>•</span>
+        <span>10 tracks</span>
+        <span>•</span>
+        <span>8 albums</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="artist-actions-bar">
+    <button class="btn btn-primary btn-lg" id="artistPlayBtn" onclick="AudioEngine.play(0); this.innerHTML='⏸ Playing...'">▶ Play</button>
+    <button class="follow-btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+    <button class="btn-icon" style="background:var(--bg-glass);border:1px solid var(--border);font-size:1.1rem" title="More">⋯</button>
+  </div>
+
+  <div class="artist-content">
+    <!-- Popular Tracks -->
+    <div class="artist-section">
+      <h2>Popular</h2>
+      <div class="song-list" id="artistTracks"></div>
+    </div>
+
+    <!-- Albums -->
+    <div class="artist-section">
+      <h2>Albums</h2>
+      <div class="albums-grid" id="artistAlbums"></div>
+    </div>
+
+    <!-- Tour / Events -->
+    <div class="artist-section">
+      <h2>Upcoming Events</h2>
+      <div class="events-list">
+        <div class="event-card">
+          <div class="event-date"><div class="month">Jun</div><div class="day">15</div></div>
+          <div class="event-info"><h4>Neon Dreams World Tour — NYC</h4><p>Madison Square Garden, New York</p></div>
+          <button class="event-tickets">Get Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><div class="month">Jul</div><div class="day">02</div></div>
+          <div class="event-info"><h4>Neon Dreams World Tour — London</h4><p>The O2 Arena, London</p></div>
+          <button class="event-tickets">Get Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><div class="month">Jul</div><div class="day">20</div></div>
+          <div class="event-info"><h4>EchoFest 2026</h4><p>Coachella Valley, California</p></div>
+          <button class="event-tickets">Get Tickets</button>
+        </div>
+        <div class="event-card">
+          <div class="event-date"><div class="month">Aug</div><div class="day">10</div></div>
+          <div class="event-info"><h4>Neon Dreams World Tour — Tokyo</h4><p>Tokyo Dome, Japan</p></div>
+          <button class="event-tickets">Get Tickets</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio-engine.js"></script>
+<script>
+  const playCountData = ['248,312,891', '189,445,230', '156,782,113', '134,567,890', '112,345,678', '98,234,567', '87,654,321', '76,543,210', '65,432,109', '54,321,098'];
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('artistNav').classList.toggle('scrolled', window.scrollY > 300);
+  });
+
+  // Follow toggle
+  function toggleFollow() {
+    const btn = document.getElementById('followBtn');
+    btn.classList.toggle('following');
+    btn.textContent = btn.classList.contains('following') ? 'Following' : 'Follow';
+  }
+
+  function getArt(track, size) {
+    if (track.img) return `<img src="${track.img}" alt="${track.title}" style="width:${size}px;height:${size}px;border-radius:6px;object-fit:cover">`;
+    return `<div style="width:${size}px;height:${size}px;border-radius:6px;background:${track.gradient};display:flex;align-items:center;justify-content:center;font-size:${size/3}px;flex-shrink:0">🎵</div>`;
+  }
+
+  // Popular tracks
+  const artistTracks = document.getElementById('artistTracks');
+  artistTracks.innerHTML = AudioEngine.tracks.map((t, i) => `
+    <div class="song-row" onclick="AudioEngine.play(${i})" style="display:grid;grid-template-columns:32px 1fr 120px 80px;align-items:center;gap:1rem;padding:10px 1rem;border-radius:10px;transition:all .15s;cursor:pointer">
+      <span style="font-size:.875rem;color:var(--text-tertiary);text-align:center">${i + 1}</span>
+      <div style="display:flex;align-items:center;gap:1rem">
+        ${getArt(t, 44)}
+        <div><h4 style="font-size:.875rem;font-weight:500">${t.title}</h4></div>
+      </div>
+      <span style="font-size:.8rem;color:var(--text-tertiary)">${playCountData[i]}</span>
+      <span style="font-size:.875rem;color:var(--text-tertiary);text-align:right">${t.duration}</span>
+    </div>
+  `).join('');
+
+  // Albums
+  const albums = [
+    { title: 'Neon Dreams', year: '2026', img: 'assets/images/album-1.png' },
+    { title: 'Midnight Protocol', year: '2025', img: 'assets/images/album-2.png' },
+    { title: 'Digital Horizon', year: '2024', gradient: 'linear-gradient(135deg, #667eea, #764ba2)' },
+    { title: 'Crystal Frequencies', year: '2024', gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)' },
+    { title: 'Aurora Borealis', year: '2023', gradient: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
+    { title: 'Quantum Field', year: '2023', gradient: 'linear-gradient(135deg, #fa709a, #fee140)' },
+    { title: 'Starlight (EP)', year: '2022', gradient: 'linear-gradient(135deg, #a18cd1, #fbc2eb)' },
+    { title: 'First Echo', year: '2021', gradient: 'linear-gradient(135deg, #f093fb, #f5576c)' },
+  ];
+
+  const artistAlbums = document.getElementById('artistAlbums');
+  artistAlbums.innerHTML = albums.map((a, i) => `
+    <a href="playlist.html" class="album-card" onclick="AudioEngine.play(${i % AudioEngine.tracks.length})">
+      ${a.img
+        ? `<img src="${a.img}" alt="${a.title}">`
+        : `<div style="aspect-ratio:1;border-radius:var(--radius-lg);background:${a.gradient};display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:1rem">💿</div>`
+      }
+      <h3>${a.title}</h3>
+      <p>${a.year} · Album</p>
+    </a>
+  `).join('');
+</script>
+</body>
+</html>
